@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tecnologías Limpias y Energías Renovables</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            padding: 60px;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: all 0.8s ease-in-out;
+        }
+
+        .slide.active {
+            display: flex;
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide.slide-in-right {
+            transform: translateX(100%);
+        }
+
+        .slide.slide-out-left {
+            transform: translateX(-100%);
+        }
+
+        /* Slide 1 - Portada */
+        .slide-1 {
+            background: linear-gradient(rgba(30, 60, 114, 0.7), rgba(42, 82, 152, 0.7)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%232E7D32" width="1200" height="800"/><circle cx="200" cy="150" r="60" fill="%23FDD835"/><rect x="300" y="300" width="80" height="200" fill="%231976D2"/><rect x="400" y="250" width="80" height="250" fill="%231976D2"/><rect x="500" y="200" width="80" height="300" fill="%231976D2"/><path d="M700 200 L800 100 L800 300 Z" fill="%23E8F5E8"/><path d="M850 200 L950 100 L950 300 Z" fill="%23E8F5E8"/><path d="M1000 200 L1100 100 L1100 300 Z" fill="%23E8F5E8"/></svg>') center/cover;
+            color: white;
+            flex-direction: column;
+        }
+
+        .slide-1 h1 {
+            font-size: 4rem;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: slideInDown 1.2s ease-out;
+        }
+
+        .slide-1 h2 {
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+            color: #E8F5E8;
+            font-weight: 300;
+            animation: slideInUp 1.4s ease-out;
+        }
+
+        .slide-1 .author {
+            font-size: 1.3rem;
+            color: #FDD835;
+            font-weight: 500;
+            animation: fadeIn 2s ease-out;
+        }
+
+        /* Slide styles */
+        .slide-2, .slide-3, .slide-4, .slide-5, .slide-6, .slide-7, .slide-8, .slide-9 {
+            background: linear-gradient(135deg, #E8F5E8, #F1F8E9);
+            color: #1B5E20;
+            flex-direction: column;
+        }
+
+        .slide h1 {
+            font-size: 3rem;
+            margin-bottom: 40px;
+            color: #2E7D32;
+        }
+
+        .slide h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: #388E3C;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            width: 100%;
+            max-width: 1200px;
+            margin-top: 30px;
+        }
+
+        .energy-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 6px solid #4CAF50;
+        }
+
+        .energy-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .energy-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .energy-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #2E7D32;
+        }
+
+        .energy-card p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #4A4A4A;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        .feature-list li {
+            background: #E8F5E8;
+            margin: 10px 0;
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            position: relative;
+            padding-left: 50px;
+        }
+
+        .feature-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 20px;
+            color: #4CAF50;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .chart-container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin: 30px 0;
+            max-width: 800px;
+        }
+
+        .bar-chart {
+            display: flex;
+            align-items: end;
+            justify-content: space-around;
+            height: 300px;
+            margin: 30px 0;
+        }
+
+        .bar {
+            width: 80px;
+            background: linear-gradient(to top, #FF5722, #FFC107);
+            margin: 0 10px;
+            border-radius: 10px 10px 0 0;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .bar.renewable {
+            background: linear-gradient(to top, #4CAF50, #8BC34A);
+        }
+
+        .bar:hover {
+            transform: scale(1.05);
+        }
+
+        .bar-label {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.9rem;
+            font-weight: bold;
+            text-align: center;
+            width: 100px;
+        }
+
+        .bar-value {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: bold;
+            color: #2E7D32;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, #4CAF50, #8BC34A);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            max-width: 600px;
+            margin: 30px auto;
+        }
+
+        .cta-box h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-box p {
+            font-size: 1.3rem;
+            line-height: 1.6;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #2E7D32;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-btn:hover {
+            background: #4CAF50;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #4CAF50, #FDD835);
+            transition: width 0.3s ease;
+            z-index: 1000;
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: #2E7D32;
+            backdrop-filter: blur(10px);
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .intro-text {
+            max-width: 800px;
+            font-size: 1.4rem;
+            line-height: 1.8;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .data-highlight {
+            background: #FDD835;
+            color: #1B5E20;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-weight: bold;
+            margin: 0 5px;
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 30px 20px;
+            }
+            
+            .slide h1 {
+                font-size: 2.5rem;
+            }
+            
+            .slide-1 h1 {
+                font-size: 2.8rem;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .navigation {
+                bottom: 20px;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <div class="progress-bar" id="progressBar"></div>
+        <div class="slide-counter" id="slideCounter">1 / 9</div>
+
+        <!-- Slide 1: Portada -->
+        <div class="slide slide-1 active">
+            <h1>Tecnologías Limpias y Energías Renovables</h1>
+            <h2>Soluciones para un futuro sostenible</h2>
+            <div class="author">Mtro. Conrado Aldehir De Jesús Sánchez</div>
+        </div>
+
+        <!-- Slide 2: Introducción -->
+        <div class="slide slide-2">
+            <h1>¿Qué son las Energías Renovables?</h1>
+            <div class="intro-text">
+                <p>Las energías renovables son fuentes de energía inagotables que se obtienen de fenómenos naturales y se regeneran más rápido de lo que se consumen.</p>
+                <br>
+                <p>A diferencia de los combustibles fósiles, estas fuentes no emiten gases de efecto invernadero durante su operación y representan la clave para un futuro energético sostenible.</p>
+                <br>
+                <p>Su aprovechamiento es fundamental para combatir el cambio climático y garantizar la seguridad energética mundial.</p>
+            </div>
+        </div>
+
+        <!-- Slide 3: Tipos de energías renovables -->
+        <div class="slide slide-3">
+            <h1>Tipos de Energías Renovables</h1>
+            <div class="content-grid">
+                <div class="energy-card">
+                    <span class="energy-icon">☀️</span>
+                    <h3>Energía Solar</h3>
+                    <p>Aprovecha la radiación del sol mediante paneles fotovoltaicos o sistemas térmicos para generar electricidad y calor.</p>
+                </div>
+                <div class="energy-card">
+                    <span class="energy-icon">💨</span>
+                    <h3>Energía Eólica</h3>
+                    <p>Utiliza la fuerza del viento para mover turbinas que generan electricidad de manera limpia y eficiente.</p>
+                </div>
+                <div class="energy-card">
+                    <span class="energy-icon">💧</span>
+                    <h3>Energía Hidroeléctrica</h3>
+                    <p>Aprovecha la fuerza del agua en movimiento para generar electricidad mediante turbinas hidráulicas.</p>
+                </div>
+                <div class="energy-card">
+                    <span class="energy-icon">🌋</span>
+                    <h3>Energía Geotérmica</h3>
+                    <p>Utiliza el calor natural del interior de la Tierra para generar electricidad y calefacción.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Energía Solar -->
+        <div class="slide slide-4">
+            <h1>Energía Solar</h1>
+            <div class="content-grid">
+                <div class="energy-card">
+                    <h3>¿Cómo funciona?</h3>
+                    <p>Los paneles solares convierten la luz solar directamente en electricidad mediante el efecto fotovoltaico. Las células solares de silicio capturan los fotones y liberan electrones, generando corriente eléctrica.</p>
+                </div>
+                <div class="energy-card">
+                    <h3>Ventajas principales</h3>
+                    <ul class="feature-list">
+                        <li>Energía abundante e inagotable</li>
+                        <li>Cero emisiones durante la operación</li>
+                        <li>Costos de mantenimiento muy bajos</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="chart-container">
+                <h3>Dato interesante</h3>
+                <p>La energía solar que llega a la Tierra en <span class="data-highlight">una hora</span> es suficiente para satisfacer las necesidades energéticas mundiales durante <span class="data-highlight">un año completo</span>.</p>
+            </div>
+        </div>
+
+        <!-- Slide 5: Energía Eólica -->
+        <div class="slide slide-5">
+            <h1>Energía Eólica</h1>
+            <div class="content-grid">
+                <div class="energy-card">
+                    <h3>¿Cómo funciona?</h3>
+                    <p>Las turbinas eólicas capturan la energía cinética del viento mediante sus aspas aerodinámicas. El movimiento rotatorio se transmite a un generador que convierte la energía mecánica en electricidad.</p>
+                </div>
+                <div class="energy-card">
+                    <h3>Ventajas principales</h3>
+                    <ul class="feature-list">
+                        <li>Tecnología madura y confiable</li>
+                        <li>Puede coexistir con actividades agrícolas</li>
+                        <li>Costos competitivos con combustibles fósiles</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="chart-container">
+                <h3>Dato interesante</h3>
+                <p>Una sola turbina eólica moderna puede generar electricidad para <span class="data-highlight">más de 1,400 hogares</span> y evitar la emisión de <span class="data-highlight">2,600 toneladas de CO₂</span> al año.</p>
+            </div>
+        </div>
+
+        <!-- Slide 6: Hidroelectricidad y Geotérmica -->
+        <div class="slide slide-6">
+            <h1>Hidroelectricidad y Geotérmica</h1>
+            <div class="content-grid">
+                <div class="energy-card">
+                    <span class="energy-icon">💧</span>
+                    <h3>Hidroelectricidad</h3>
+                    <p>Aprovecha la energía potencial del agua almacenada en presas o el flujo natural de ríos. Es la fuente renovable más utilizada mundialmente.</p>
+                    <ul class="feature-list">
+                        <li>Alta eficiencia energética (90%+)</li>
+                        <li>Larga vida útil (50-100 años)</li>
+                        <li>Proporciona servicios adicionales al sistema eléctrico</li>
+                    </ul>
+                </div>
+                <div class="energy-card">
+                    <span class="energy-icon">🌋</span>
+                    <h3>Geotérmica</h3>
+                    <p>Utiliza el calor natural del subsuelo terrestre. Proporciona energía constante las 24 horas, independientemente del clima.</p>
+                    <ul class="feature-list">
+                        <li>Energía base estable y confiable</li>
+                        <li>Mínima huella ambiental</li>
+                        <li>Factor de capacidad muy alto (90%+)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Potencial para el cambio climático -->
+        <div class="slide slide-7">
+            <h1>Impacto en el Cambio Climático</h1>
+            <div class="chart-container">
+                <h3>Emisiones de CO₂ por fuente energética (g CO₂/kWh)</h3>
+                <div class="bar-chart">
+                    <div class="bar" style="height: 80%;">
+                        <div class="bar-value">820</div>
+                        <div class="bar-label">Carbón</div>
+                    </div>
+                    <div class="bar" style="height: 60%;">
+                        <div class="bar-value">490</div>
+                        <div class="bar-label">Gas Natural</div>
+                    </div>
+                    <div class="bar renewable" style="height: 8%;">
+                        <div class="bar-value">48</div>
+                        <div class="bar-label">Solar</div>
+                    </div>
+                    <div class="bar renewable" style="height: 6%;">
+                        <div class="bar-value">11</div>
+                        <div class="bar-label">Eólica</div>
+                    </div>
+                    <div class="bar renewable" style="height: 4%;">
+                        <div class="bar-value">24</div>
+                        <div class="bar-label">Hidro</div>
+                    </div>
+                </div>
+            </div>
+            <div class="intro-text">
+                <p>Las energías renovables pueden reducir las emisiones del sector eléctrico en <span class="data-highlight">hasta 85%</span> para 2050, siendo clave para limitar el calentamiento global a 1.5°C como establece el Acuerdo de París.</p>
+            </div>
+        </div>
+
+        <!-- Slide 8: Conclusión -->
+        <div class="slide slide-8">
+            <h1>La Transición Energética es Urgente</h1>
+            <div class="cta-box">
+                <h3>🌍 Un Futuro Sostenible es Posible</h3>
+                <p>La transición hacia energías renovables no solo es necesaria para combatir el cambio climático, sino que también representa una oportunidad económica sin precedentes.</p>
+                <br>
+                <p>Cada inversión en tecnologías limpias es una inversión en nuestro futuro común.</p>
+            </div>
+            <div class="intro-text">
+                <p><strong>Apostemos por un futuro limpio:</strong></p>
+                <br>
+                <p>• Apoyemos políticas públicas que fomenten las energías renovables</p>
+                <p>• Adoptemos tecnologías limpias en nuestros hogares y empresas</p>
+                <p>• Eduquemos sobre la importancia de la sostenibilidad energética</p>
+                <p>• Invirtamos en un planeta habitable para las futuras generaciones</p>
+            </div>
+        </div>
+
+        <!-- Slide 9: Contacto/Referencias -->
+        <div class="slide slide-9">
+            <h1>Contacto y Referencias</h1>
+            <div class="content-grid">
+                <div class="energy-card">
+                    <h3>👨‍🏫 Autor</h3>
+                    <p><strong>Mtro. Conrado Aldehir De Jesús Sánchez</strong></p>
+                    <p>Especialista en Energías Renovables y Sostenibilidad Ambiental</p>
+                </div>
+                <div class="energy-card">
+                    <h3>📚 Fuentes Principales</h3>
+                    <ul class="feature-list">
+                        <li>Agencia Internacional de Energía Renovable (IRENA)</li>
+                        <li>Agencia Internacional de Energía (IEA)</li>
+                        <li>Panel Intergubernamental sobre Cambio Climático (IPCC)</li>
+                        <li>Programa de las Naciones Unidas para el Medio Ambiente</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="cta-box">
+                <h3>¡Gracias por su atención!</h3>
+                <p>Juntos podemos construir un futuro energético sostenible 🌱⚡</p>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <button class="nav-btn" onclick="previousSlide()">◀ Anterior</button>
+            <button class="nav-btn" onclick="nextSlide()">Siguiente ▶</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 9;
+
+        function updateSlideCounter() {
+            document.getElementById('slideCounter').textContent = `${currentSlide} / ${totalSlides}`;
+            document.getElementById('progressBar').style.width = `${(currentSlide / totalSlides) * 100}%`;
+        }
+
+        function showSlide(slideNumber) {
+            // Hide all slides
+            const slides = document.querySelectorAll('.slide');
+            slides.forEach(slide => {
+                slide.classList.remove('active');
+            });
+
+            // Show target slide
+            const targetSlide = document.querySelector(`.slide-${slideNumber}`);
+            if (targetSlide) {
+                targetSlide.classList.add('active');
+                currentSlide = slideNumber;
+                updateSlideCounter();
+            }
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                showSlide(currentSlide + 1);
+            }
+        }
+
+        function previousSlide() {
+            if (currentSlide > 1) {
+                showSlide(currentSlide - 1);
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowRight' || event.key === ' ') {
+                nextSlide();
+            } else if (event.key === 'ArrowLeft') {
+                previousSlide();
+            }
+        });
+
+        // Initialize
+        updateSlideCounter();
+
+        // Add click handlers for energy cards
+        document.querySelectorAll('.energy-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Auto-advance demo (optional - remove if not wanted)
+        let autoAdvance = false;
+        if (autoAdvance) {
+            setInterval(() => {
+                if (currentSlide < totalSlides) {
+                    nextSlide();
+                } else {
+                    showSlide(1);
+                }
+            }, 10000);
+        }
+    </script>
+</body>
+</html>
